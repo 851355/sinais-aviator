@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SALA DE SINAIS AVIATOR — Canal VIP</title>
+<style>
+  :root{
+    --bg-1:#030417; --bg-2:#001f36;
+    --accent:#ff7a1f; --accent-2:#ff3b1f;
+    --neon-cyan:#00f0d6; --neon-blue:#0093ff;
+    --vip-gold-start:#ffd36b; --vip-gold-end:#ffb84d;
+    --muted:#9fbcd6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    height:100%;
+    background:radial-gradient(circle at 10% 10%,var(--bg-2) 0%,var(--bg-1) 45%,#000 100%);
+    color:#eafcff;
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* layout centralizado e responsivo */
+  .page { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .card {
+    width:100%; max-width:820px; border-radius:14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(0,255,220,0.04);
+    padding:18px; box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  }
+  .brand { display:flex; gap:12px; align-items:center; justify-content:center; text-align:left; margin-bottom:8px; }
+  .logo { width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#0b5c8a,#009bd2);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:22px;box-shadow:0 8px 30px rgba(0,155,220,0.12); }
+  h1{font-size:20px; margin:0; background:linear-gradient(90deg,var(--neon-cyan),var(--neon-blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+  p.lead{color:var(--muted); font-size:13px; margin-top:4px}
+
+  .hero{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .hero-left{flex:1; min-width:240px}
+  .headline{font-weight:800;font-size:16px}
+  .subhead{color:var(--muted); margin-top:6px; font-size:13px}
+
+  /* CTA e botões */
+  .cta-row { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+  .btn {
+    border:0; cursor:pointer; border-radius:12px; font-weight:900; color:#072126;
+    padding:12px 16px; font-size:14px;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#fff; box-shadow:0 12px 40px rgba(255,100,30,0.16);
+    animation: blink 1.6s infinite, pulse 1.8s infinite;
+  }
+  @keyframes blink{ 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.6)} }
+  @keyframes pulse{ 0%,100%{box-shadow:0 8px 30px rgba(255,90,20,0.22)} 50%{box-shadow:0 18px 50px rgba(255,110,40,0.28)} }
+
+  .btn-vip {
+    background: linear-gradient(90deg, var(--vip-gold-start), var(--vip-gold-end));
+    color:#4a2b00; font-weight:900; padding:9px 12px; border-radius:10px; font-size:13px;
+    box-shadow:0 6px 18px rgba(250,180,80,0.08);
+  }
+  .btn-vip[disabled]{opacity:.45; cursor:not-allowed}
+
+  /* stats e microcopy */
+  .stats { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; justify-content:center; }
+  .stat { background:rgba(255,255,255,0.02); padding:8px 10px; border-radius:10px; font-weight:700; color:#cff6ef; font-size:13px; border:1px solid rgba(255,255,255,0.02); }
+
+  /* signals area */
+  .signals-area { margin-top:14px; display:flex; gap:12px; flex-direction:column; }
+  .signals-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:8px; }
+  .tile {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px; padding:12px; text-align:center; border:1px solid rgba(255,255,255,0.03);
+    min-height:84px; display:flex; flex-direction:column; justify-content:center; gap:8px;
+  }
+  .mult { font-weight:900; font-size:16px }
+  .lbl { color:var(--muted); font-size:12px }
+
+  /* testimonials */
+  .testimonials { margin-top:12px; display:flex; justify-content:center; }
+  .testimonial { background:rgba(255,255,255,0.02); padding:10px 12px; border-radius:10px; color:var(--muted); font-size:13px; max-width:520px; text-align:center; }
+
+  footer { margin-top:12px; color:#8fb1c8; font-size:12px; text-align:center; }
+
+  /* bubble reminder */
+  .bubble {
+    position:fixed; right:18px; bottom:18px; z-index:9999; max-width:300px;
+    background:rgba(0,0,0,0.92); color:#bfffe6; padding:12px; border-radius:12px;
+    border:1px solid rgba(0,255,220,0.06); box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    text-align:center;
+  }
+  .bubble button { margin-top:8px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border:0; padding:8px 12px; border-radius:8px; color:#fff; font-weight:800; cursor:pointer; }
+
+  /* popup footer */
+  .popup { position:fixed; left:14px; bottom:14px; background:rgba(0,0,0,0.85); color:#bfffe6; padding:12px 16px; border-radius:12px; z-index:9998; box-shadow:0 0 20px rgba(0,255,200,0.12); }
+
+  /* success message + confetti */
+  .success { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:10000; background:rgba(8,40,10,0.95); color:#bfffe6; padding:12px 18px; border-radius:10px; border:1px solid rgba(0,255,150,0.06); font-weight:800; }
+  .confetti-piece { position:fixed; z-index:12000; pointer-events:none; opacity:0.95; }
+
+  /* responsive tweaks */
+  @media(max-width:560px){
+    .card{padding:14px;border-radius:12px}
+    .logo{width:48px;height:48px}
+    h1{font-size:18px}
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="card" role="main" aria-labelledby="title">
+      <div class="brand" id="title">
+        <div class="logo">A</div>
+        <div>
+          <h1>SALA DE SINAIS AVIATOR</h1>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+            <div class="vip-badge" style="background:linear-gradient(90deg,var(--vip-gold-start),var(--vip-gold-end));padding:6px 10px;border-radius:999px;font-weight:900;color:#4a2b00;font-size:13px;">VIP • Canal Exclusivo</div>
+            <div style="color:var(--muted);font-size:12px;margin-left:6px;">🔞 Apenas maiores de 18 anos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-left">
+          <div class="headline">Sinais Aviator em interface profissional</div>
+          <div class="subhead">Cria a tua conta gratuita agora e desbloqueia o Canal VIP com análises e notificações em tempo real.</div>
+
+          <div class="cta-row">
+            <button id="btnCriar" class="btn btn-primary" aria-label="Criar Conta — Acesso VIP">🔐 Criar Conta — Acesso VIP</button>
+            <button id="btnWhats" class="btn btn-vip" disabled aria-label="Canal VIP">Canal VIP</button>
+          </div>
+
+          <div class="stats" role="status" aria-live="polite">
+            <div id="stat-win" class="stat">Lucro mínimo: —</div>
+            <div id="stat-users" class="stat">Utilizadores online: --</div>
+            <div id="stat-success" class="stat">Taxa de sucesso: 86%</div>
+          </div>
+        </div>
+
+        <div style="min-width:180px;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <div style="background:linear-gradient(90deg,#05142a,#052a41);padding:10px;border-radius:10px;border:1px solid rgba(0,255,220,0.04);width:170px;text-align:center;">
+            <div style="font-size:12px;color:var(--muted)">Próximo sinal</div>
+            <div id="timer" style="font-weight:900;font-size:20px;margin-top:6px">--:--</div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);text-align:center;max-width:170px">Conta gratuita • Acesso ao Canal VIP após registo</div>
+        </div>
+      </div>
+
+      <section class="signals-area" aria-live="polite">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+          <strong style="font-size:13px">Sinais</strong>
+          <small style="color:var(--muted);font-size:12px">Área pronta para integrar API Aviator</small>
+        </div>
+
+        <div class="signals-grid" id="signals" aria-hidden="false">
+          <!-- conteúdo preenchido via JS -->
+        </div>
+
+        <div class="testimonials">
+          <div id="testimonial" class="testimonial">"Melhorei os meus resultados em poucas semanas." — Lúcio</div>
+        </div>
+      </section>
+
+      <footer>© 2025 — Sistema preparado para integração com operador Aviator. Uso responsável.</footer>
+    </div>
+  </div>
+
+  <!-- scripts -->
+  <script>
+  (function(){
+    const LINK_REGISTO = "https://www.megagamelive.com/affiliates/?btag=2116662";
+    const LINK_WHATSAPP = "https://whatsapp.com/channel/0029VbB6n9g1t90f3Tymfk3k";
+    const INTERVALO_S = 60; // segundos entre sinais (placeholder)
+    const BUBBLE_INTERVAL_MS = 80000; // 80s
+    const BUBBLE_DURATION_MS = 10000; // 10s
+    const POPUP_INTERVAL_MS = 30000;
+    const LUCRO_MIN_MT = 1500;
+
+    // UI refs
+    const btnCriar = document.getElementById('btnCriar');
+    const btnWhats = document.getElementById('btnWhats');
+    const signalsGrid = document.getElementById('signals');
+    const statUsers = document.getElementById('stat-users');
+    const statWin = document.getElementById('stat-win');
+    const timerEl = document.getElementById('timer');
+    const testimonialEl = document.getElementById('testimonial');
+
+    let sinaisAtivos = false;
+    let signalsInterval = null;
+    let popupInterval = null;
+    let timerInterval = null;
+    let testimonialIndex = 0;
+    const testimonials = [
+      '"Melhorei os meus resultados em poucas semanas." — Lúcio',
+      '"Canal VIP com sinais claros e suporte rápido." — Anabela',
+      '"Valeu cada minuto. Recomendo a todos." — Pedro'
+    ];
+
+    // helpers
+    const rand = (min,max)=>Math.random()*(max-min)+min;
+    const randFix=(min,max,dec=2)=>Number((rand(min,max)).toFixed(dec));
+    const choose = arr => arr[Math.floor(Math.random()*arr.length)];
+
+    // placeholder signal generator (structure for API)
+    function genSignal(type){
+      if(type === 'Azul') return {type, emoji:'💙', mult: randFix(1.00,1.99)};
+      if(type === 'Roxo') return {type, emoji:'💜', mult: randFix(2.00,9.99)};
+      const v = Math.random() < 0.8 ? randFix(10.00,30.00) : randFix(30.01,9999.99);
+      return {type:'Rosa', emoji:'🌹', mult: v};
+    }
+
+    function renderSignalsPlaceholder(){
+      signalsGrid.innerHTML = '';
+      for(let i=0;i<3;i++){
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        tile.innerHTML = `<div style="color:var(--muted)">Bloqueado</div><div style="font-weight:900;margin-top:6px">—</div><div class="lbl" style="margin-top:6px">Crie conta</div>`;
+        signalsGrid.appendChild(tile);
+      }
+    }
+
+    function renderSignalsLive(){
+      // INTEGRAÇÃO: substituir este bloco por fetch() para a API real do operador Aviator
+      signalsGrid.innerHTML = '';
+      const types = ['Azul','Roxo','Rosa'].sort(()=>Math.random()-0.5);
+      types.forEach(t=>{
+        const s = genSignal(t);
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        tile.innerHTML = `<div style="font-weight:800">${s.emoji} ${s.type}</div><div class="mult" style="margin-top:6px">${s.mult}X</div><div class="lbl" style="margin-top:6px">${new Date().toLocaleTimeString()}</div>`;
+        signalsGrid.appendChild(tile);
+      });
+    }
+
+    // bubble reminder
+    function showBubbleOnce(){
+      if(sinaisAtivos) return;
+      if(document.querySelector('.bubble')) return;
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      b.innerHTML = `💬 Caro jogador, se ainda não criou a sua conta, clique para criar agora.<br><button id="bubbleCreate">Criar Conta</button>`;
+      document.body.appendChild(b);
+      const btn = document.getElementById('bubbleCreate');
+      btn.addEventListener('click', ()=>{ b.remove(); activateAccountFlow(); });
+      setTimeout(()=>{ if(document.body.contains(b)) b.remove(); }, BUBBLE_DURATION_MS);
+    }
+    // initial + repeating
+    showBubbleOnce();
+    const bubbleTimer = setInterval(showBubbleOnce, BUBBLE_INTERVAL_MS);
+
+    // testimonials rotate
+    setInterval(()=>{
+      testimonialIndex = (testimonialIndex + 1) % testimonials.length;
+      testimonialEl.textContent = testimonials[testimonialIndex];
+    }, 6000);
+
+    // users online simulation
+    let usersOnline = Math.floor(rand(240,560));
+    function updateUsers(){
+      usersOnline = Math.max(50, usersOnline + Math.floor(rand(-8,12)));
+      statUsers.textContent = `${Math.floor(usersOnline)} Utilizadores online`;
+      setTimeout(updateUsers, Math.floor(rand(2000,7000)));
+    }
+    updateUsers();
+
+    // timer countdown
+    function startTimer(){
+      if(timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(()=>{
+        const s = new Date().getSeconds();
+        const rem = (INTERVALO_S - s);
+        const mm = String(Math.floor(rem/60)).padStart(2,'0');
+        const ss = String(rem%60).padStart(2,'0');
+        timerEl.textContent = `${mm}:${ss}`;
+      }, 1000);
+    }
+
+    // small popups for persuasion
+    function showPopupText(text){
+      const p = document.createElement('div');
+      p.className = 'popup';
+      p.textContent = text;
+      document.body.appendChild(p);
+      setTimeout(()=>{ if(document.body.contains(p)) p.remove(); }, 4800);
+    }
+
+    // confetti
+    function launchConfetti(){
+      const colors = ['#ffd36b','#ff7a1f','#00f0d6','#0093ff'];
+      for(let i=0;i<22;i++){
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        const size = Math.floor(rand(6,12));
+        el.style.width = size + 'px'; el.style.height = (size*0.6) + 'px';
+        el.style.left = (50 + (Math.random()-0.5)*40) + '%';
+        el.style.top = '-10%';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.opacity = String(rand(0.8,1));
+        el.style.transform = `rotate(${Math.floor(rand(0,360))}deg)`;
+        document.body.appendChild(el);
+        const dur = rand(1200,2000);
+        el.animate([
+          { transform: `translateY(0) rotate(${rand(0,360)}deg)`, opacity:1 },
+          { transform: `translateY(${rand(60,140)}vh) rotate(${rand(360,720)}deg)`, opacity:0.95 }
+        ], {duration: dur, easing:'cubic-bezier(.2,.8,.2,1)'});
+        setTimeout(()=>el.remove(), dur + 200);
+      }
+    }
+
+    // exact congratulations message required
+    function showCongratsExact(){
+      // remove existing
+      const old = document.querySelector('.success');
+      if(old) old.remove();
+      const el = document.createElement('div');
+      el.className = 'success';
+      el.textContent = 'Parabéns você desbloqueou os sinais e o canal VIP';
+      document.body.appendChild(el);
+      launchConfetti();
+      setTimeout(()=>{ if(document.body.contains(el)) el.remove(); }, 6000);
+    }
+
+    // activation flow when user creates account
+    function activateAccountFlow(){
+      // open affiliate registration
+      window.open(LINK_REGISTO, '_blank', 'noopener');
+
+      // mark active
+      sinaisAtivos = true;
+      btnWhats.removeAttribute('disabled');
+      btnWhats.textContent = 'Canal VIP';
+      statWin.textContent = `Lucro mínimo: ${LUCRO_MIN_MT.toLocaleString('pt-PT')} MT`;
+
+      // remove bubble if present
+      const b = document.querySelector('.bubble'); if(b) b.remove();
+
+      // show exact congats msg
+      showCongratsExact();
+
+      // render live signals (placeholder until API integration)
+      renderSignalsLive();
+      if(signalsInterval) clearInterval(signalsInterval);
+      signalsInterval = setInterval(renderSignalsLive, INTERVALO_S * 1000);
+
+      // simulated popups for persuasion
+      if(popupInterval) clearInterval(popupInterval);
+      popupInterval = setInterval(()=>{
+        const name = choose(['Ana','Miguel','Paulo','Sofia','Rui','Bruna']);
+        const s = genSignal(choose(['Azul','Roxo','Rosa']));
+        const stake = Math.max(10, Math.floor(rand(10,300)));
+        const lucro = Math.round(stake * s.mult);
+        showPopupText(`${name} acabou de obter ${lucro.toLocaleString('pt-PT')} MT (${s.mult.toFixed(2)}X)`);
+      }, POPUP_INTERVAL_MS);
+
+      // start timer
+      startTimer();
+    }
+
+    // events
+    btnCriar.addEventListener('click', activateAccountFlow);
+    btnWhats.addEventListener('click', ()=>{
+      if(!sinaisAtivos){ alert('⚠️ Crie a sua conta primeiro para desbloquear o Canal VIP.'); return; }
+      window.open(LINK_WHATSAPP, '_blank', 'noopener');
+    });
+
+    // initial state
+    renderSignalsPlaceholder();
+
+    // accessibility labels
+    btnCriar.setAttribute('aria-label','Criar Conta — Acesso VIP');
+    btnWhats.setAttribute('aria-label','Canal VIP');
+
+    // cleanup on unload
+    window.addEventListener('beforeunload', ()=>{
+      if(signalsInterval) clearInterval(signalsInterval);
+      if(popupInterval) clearInterval(popupInterval);
+      clearInterval(bubbleTimer);
+      if(timerInterval) clearInterval(timerInterval);
+    });
+
+    // NOTE: To use REAL signals, replace renderSignalsLive() internals with a fetch() to your Aviator operator API.
+    // Example (pseudo):
+    // fetch('/api/aviator/latest').then(r=>r.json()).then(data=>{ /* populate tiles with data */ });
+
+  })();
+  </script>
+</body>
+</html>
